@@ -94,3 +94,21 @@ r = rpc("tools/call", {"name":"quote","arguments":{"process":"laser","qty":10,"w
 ```
 格物 GEWU · API v1 · 2026-12-09 · https://fnhiq23.github.io/lattice-api/
 ```
+## 公开运行时（已上线）
+
+```
+https://api.gewu-quote.workers.dev
+```
+
+`GET /health` · `POST /v1/quote` · `POST /v1/mcp`（JSON-RPC 2.0，工具 `quote`）
+
+```bash
+curl -s https://api.gewu-quote.workers.dev/v1/quote \
+  -H 'content-type: application/json' \
+  -d '{"process":"laser","qty":10,"w":400,"h":300,"t":1.5,"holes":4,"hole_d":8,
+       "bends":1,"volume_mm3":179698.41,"mass_kg":1.411,"material_cny_kg":11.4}'
+# → {"ok":true,"data":{"unit_cny":22.58,"batch_cny":231.09,"lead_days":3,...}}
+```
+
+只读计算：不签核、不下单、不收款。限流 60 次/分/IP。
+完整九路由与需要客户数据的部分仍在私有网关，不在公网。

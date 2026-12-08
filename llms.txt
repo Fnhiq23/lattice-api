@@ -1,7 +1,14 @@
 # 格物 GEWU API
 
 > 制造报价与可制造性判定的接口层。九个 HTTP 路由、四个 MCP 工具、一张 A2A 名片。
-> 只公开契约，不公开实现。服务跑在本地 127.0.0.1:8787，本仓为静态契约与文档。
+> 只公开契约，不公开实现。
+>
+> 公开运行时（已上线，仅报价子集）: https://api.gewu-quote.workers.dev
+>   GET  /health          健康
+>   POST /v1/quote        五工艺报价，11 字段必填
+>   POST /v1/mcp          JSON-RPC 2.0（initialize / tools/list / tools/call: quote）
+> 完整九路由（route / solve / list_models / 图纸体检 / 排产 / 签核）在私有网关，
+> 只在本地 127.0.0.1:8787 或授权环境提供。
 
 ## 契约文件
 
