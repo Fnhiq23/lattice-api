@@ -1,0 +1,18 @@
+{
+ "ok": true,
+ "service": "gewu-api",
+ "contract": "v1",
+ "version": "1.0.0",
+ "routes": 9,
+ "tools": [
+  "quote",
+  "route",
+  "solve",
+  "list_models"
+ ],
+ "protocolVersion": "2025-11-25",
+ "contract_sha256": "c7d71dbc3d28cd80d7488b44d775a8887aaf0008b6931eb5dd09781ccad197df",
+ "docs": "https://fnhiq23.github.io/lattice-api/",
+ "runtime": "local-only (127.0.0.1:8787); this file is a static probe, POST is not served here",
+ "generated": "2026-12-09"
+}

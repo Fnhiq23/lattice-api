@@ -1,0 +1,55 @@
+{
+ "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+ "name": "io.github.fnhiq23/gewu-api",
+ "description": "格物 GEWU 接口：五工艺可算量报价（切/折/焊/CNC/注塑）、按画像择模、四出口求解、模型矩阵。只读与计算，不代签。",
+ "status": "active",
+ "repository": {
+  "url": "https://github.com/Fnhiq23/lattice-api",
+  "source": "github"
+ },
+ "version_detail": {
+  "version": "1.0.0",
+  "release_date": "2026-12-09"
+ },
+ "packages": [
+  {
+   "registry_name": "local",
+   "name": "gewu-api",
+   "runtime_hint": "python3",
+   "runtime_arguments": [
+    {
+     "is_required": true,
+     "format": "string",
+     "value": "-m api.service"
+    }
+   ],
+   "transport": {
+    "type": "stdio"
+   }
+  }
+ ],
+ "remotes": [
+  {
+   "type": "streamable-http",
+   "url_template": "http://127.0.0.1:8787/v1/mcp"
+  }
+ ],
+ "tools": [
+  {
+   "name": "quote",
+   "description": "按特征史可算量报价：激光/折弯/焊接/CNC/注塑，含能力边界"
+  },
+  {
+   "name": "route",
+   "description": "硬约束过滤后排序，无解返回 NO_FIT"
+  },
+  {
+   "name": "solve",
+   "description": "草稿→验证→修复；无验证器只标未验证"
+  },
+  {
+   "name": "list_models",
+   "description": "列出可路由模型及许可与显存"
+  }
+ ]
+}

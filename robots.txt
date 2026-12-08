@@ -1,0 +1,5 @@
+# 契约层全部可抓：没有需要隐藏的内容，只有没公开的内容。
+User-agent: *
+Allow: /
+
+Sitemap: https://fnhiq23.github.io/lattice-api/sitemap.xml

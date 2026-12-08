@@ -1,0 +1,26 @@
+# 格物 GEWU API
+
+> 制造报价与可制造性判定的接口层。九个 HTTP 路由、四个 MCP 工具、一张 A2A 名片。
+> 只公开契约，不公开实现。服务跑在本地 127.0.0.1:8787，本仓为静态契约与文档。
+
+## 契约文件
+
+- [openapi.json](https://fnhiq23.github.io/lattice-api/openapi.json): OpenAPI 3.1，九条路由
+- [manifest.json](https://fnhiq23.github.io/lattice-api/manifest.json): MCP 工具清单与输入 schema
+- [agent-card.json](https://fnhiq23.github.io/lattice-api/agent-card.json): A2A AgentCard
+- [probe.json](https://fnhiq23.github.io/lattice-api/probe.json): 静态探针（版本/路由数/工具/契约指纹）
+- [server.json](https://fnhiq23.github.io/lattice-api/server.json): MCP 服务器描述（供目录收录）
+- [health.json](https://fnhiq23.github.io/lattice-api/health.json): 健康形状样例
+
+## 工具
+
+- quote: 按特征史可算量报价（laser/bend/weld/cnc3/molding），必填 11 字段
+- route: 按画像择模，硬约束过滤后排序，无解返回 NO_FIT
+- solve: 四出口求解，草稿→验证→修复
+- list_models: 模型矩阵（仅本地服务返回内容）
+
+## 边界
+
+- 不代签：对外出包、合同、付款类动作无接口
+- 静态托管无运行时：POST 只能打本地服务
+- 商标：格物 / GEWU；Lattice 为内部代号，与 Anduril Lattice 无关

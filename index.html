@@ -99,7 +99,17 @@ print(json.loads(r["result"]["content"][0]["text"])["unit_cny"])          # 1.72
 </ul>
 </div>
 
-<h2>五、边界</h2>
+<h2>五、机器可读入口</h2>
+<p class="small">给爬虫、目录站与 Agent 的入口，不用读页面也能拿到全部契约。</p>
+<table>
+<tr><th>文件</th><th>用途</th></tr>
+<tr><td><a href="probe.json">probe.json</a></td><td>静态探针：版本、路由数 9、工具 4、契约 sha256 指纹</td></tr>
+<tr><td><a href="server.json">server.json</a></td><td>MCP 服务器描述（目录收录用：stdio 启动命令 + streamable-http 地址）</td></tr>
+<tr><td><a href="llms.txt">llms.txt</a></td><td>给大模型的纯文本摘要：契约在哪、四个工具、三条边界</td></tr>
+<tr><td><a href="sitemap.xml">sitemap.xml</a></td><td>站点地图</td></tr>
+</table>
+
+<h2>六、边界</h2>
 <div class="card">
 <p>① 本仓不是实现：没有算法、阈值、成本模型、供方报价、模型评测数据。② 不代签：对外出包、合同、付款类动作不提供接口。③ 公共层无运行时：Pages 为静态托管，<code>POST</code> 只能打本地服务。④ 商标：「格物 / GEWU」为项目标识，<code>Lattice</code> 为内部代号，与 Anduril Lattice™ 无关。</p>
 <p class="small">许可：契约文件 MIT；不覆盖未发布的实现、数据与商标。详见 <a href="NOTICE.md">NOTICE</a> 与 <a href="LICENSE">LICENSE</a>。</p>
