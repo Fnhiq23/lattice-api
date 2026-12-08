@@ -1,0 +1,52 @@
+# GEWU API · 格物接口
+
+只公开一件事：**接口契约**。九个 HTTP 路由、四个 MCP 工具、一张 A2A 名片。实现、判据、价基、供方数据、模型矩阵内容都不在这里。
+
+- 线上文档：<https://fnhiq23.github.io/lattice-api/>
+- 本仓只读：`openapi.json` / `manifest.json` / `agent-card.json` / `health.json`
+- 服务实际运行在 `http://127.0.0.1:8787`（本地回环，不对外）
+
+## 一、九个路由
+
+| 方法 | 路径 | 用途 |
+|---|---|---|
+| GET | `/health` | 存活与版本 |
+| GET | `/openapi.json` | 本契约自身 |
+| GET | `/v1/manifest` | MCP 工具清单与输入 schema |
+| GET | `/v1/agent-card` | A2A AgentCard（身份/能力/技能） |
+| GET | `/v1/registry` | 模型矩阵（**仅本地服务返回**，本仓不含数据） |
+| POST | `/v1/quote` | 五工艺报价 |
+| POST | `/v1/route` | 择模 |
+| POST | `/v1/solve` | 求解 |
+| POST | `/v1/mcp` | JSON-RPC 2.0（MCP） |
+
+## 二、四个 MCP 工具
+
+`quote` / `route` / `solve` / `list_models`。
+
+握手顺序：`initialize` → `notifications/initialized` → `tools/list` → `tools/call`。未知工具返回 `-32602`；工具执行失败返回 `result.isError=true`，不是协议错误。
+
+## 三、错误包
+
+```json
+{"ok": false, "request_id": "…", "error": {"code": "E_QUOTE_INPUT", "message": "…"}}
+```
+
+状态码：400 参数 / 404 未知路径 / 405 方法不允许 / 413 体过大 / 422 语义不合法 / 500 内部错误。
+
+## 四、边界（请先读）
+
+1. **本仓不是实现**。没有算法、没有阈值、没有成本模型、没有供方报价、没有模型评测数据。
+2. **不代签**。任何需要人类签核的动作（对外出包、合同、付款）不提供接口。
+3. **公共层无运行时**。GitHub Pages 是静态托管；`POST` 只能打本地服务。
+4. **商标**。`格物` / `GEWU` 为项目标识；`Lattice` 仅为内部代号，与 Anduril Lattice™ 无关，不在本仓对外使用。
+
+## 五、许可
+
+契约文件（`*.json`、本 README、`index.html`）按 MIT 授权，便于任何人实现兼容客户端。**该许可不覆盖任何未在此仓发布的实现、数据与文档**，也不授予商标使用权。详见 `NOTICE.md`。
+
+## 六、引用
+
+```
+格物 GEWU · API v1 · 2026-12-09 · https://fnhiq23.github.io/lattice-api/
+```

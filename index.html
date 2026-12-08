@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GEWU API · 格物接口</title><style>
+:root{--bg:#0b0f14;--fg:#e6edf3;--dim:#8b98a5;--line:#1f2a36;--acc:#4cc9f0}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 -apple-system,"PingFang SC",sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:46px 20px 72px}
+h1{font-size:27px;margin:0 0 8px}
+.sub{color:var(--dim)}
+h2{font-size:18px;margin:30px 0 10px;padding-left:9px;border-left:3px solid var(--acc)}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#111823;color:var(--dim)}
+code,pre{background:#111823;border:1px solid var(--line);border-radius:6px}
+code{padding:1px 5px;font-size:13px}
+pre{padding:12px 14px;overflow:auto;font-size:12.5px;line-height:1.6}
+a{color:var(--acc);text-decoration:none}
+.small{font-size:13px;color:var(--dim)}
+.card{background:#0f151d;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--dim);margin:0 6px 6px 0}
+.warn{color:#f59e0b}
+.m{color:#8fe3d2}
+</style></head><body><div class="wrap">
+<h1>格物接口：九个路由，四个工具，一张名片</h1>
+<p class="sub">本仓只公开接口契约。实现、判据、价基、供方数据、模型矩阵内容都不在这里。</p>
+<p class="small"><span class="tag">GEWU API v1</span><span class="tag">OpenAPI 3.1</span><span class="tag">MCP 2025-11-25</span><span class="tag">A2A AgentCard</span></p>
+
+<h2>一、九个路由</h2>
+<table>
+<tr><th>方法</th><th>路径</th><th>说明</th><th>可用性</th></tr>
+<tr><td class="m">GET</td><td><code>/health</code></td><td>存活与版本</td><td>本地</td></tr>
+<tr><td class="m">GET</td><td><code>/openapi.json</code></td><td>契约自身</td><td>本地 + <a href="openapi.json">本仓</a></td></tr>
+<tr><td class="m">GET</td><td><code>/v1/manifest</code></td><td>MCP 工具清单与输入 schema</td><td>本地 + <a href="manifest.json">本仓</a></td></tr>
+<tr><td class="m">GET</td><td><code>/v1/agent-card</code></td><td>A2A AgentCard</td><td>本地 + <a href="agent-card.json">本仓</a></td></tr>
+<tr><td class="m">GET</td><td><code>/v1/registry</code></td><td>模型矩阵</td><td><span class="warn">仅本地服务</span></td></tr>
+<tr><td class="m">POST</td><td><code>/v1/quote</code></td><td>五工艺报价</td><td>仅本地</td></tr>
+<tr><td class="m">POST</td><td><code>/v1/route</code></td><td>择模</td><td>仅本地</td></tr>
+<tr><td class="m">POST</td><td><code>/v1/solve</code></td><td>求解</td><td>仅本地</td></tr>
+<tr><td class="m">POST</td><td><code>/v1/mcp</code></td><td>JSON-RPC 2.0（MCP）</td><td>仅本地</td></tr>
+</table>
+
+<h2>二、MCP 握手与调用</h2>
+<pre>{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}
+{"jsonrpc":"2.0","method":"notifications/initialized"}
+{"jsonrpc":"2.0","id":2,"method":"tools/list"}
+{"jsonrpc":"2.0","id":3,"method":"tools/call",
+ "params":{"name":"quote","arguments":{"w":120,"h":80,"t":2,"holes":6,"bends":2,"qty":10}}}</pre>
+<p class="small">工具：<code>quote</code> <code>route</code> <code>solve</code> <code>list_models</code>。未知工具 <code>-32602</code>；执行失败 <code>result.isError=true</code>。</p>
+
+<h2>三、错误包与状态码</h2>
+<pre>{"ok":false,"request_id":"…","error":{"code":"E_QUOTE_INPUT","message":"…"}}</pre>
+<p class="small">400 参数 · 404 未知路径 · 405 方法不允许 · 413 体过大 · 422 语义不合法 · 500 内部错误。幂等键重复提交返回首次结果。</p>
+
+<h2>四、调用示例（本地服务）</h2>
+<pre>cd gewu
+PORT=8787 python3 -m api.service
+curl -s http://127.0.0.1:8787/health
+curl -s -X POST http://127.0.0.1:8787/v1/quote \
+  -H 'content-type: application/json' \
+  -d '{"w":120,"h":80,"t":2,"holes":6,"bends":2,"qty":10}'</pre>
+
+<h2>五、边界</h2>
+<div class="card">
+<p>① 本仓不是实现：没有算法、阈值、成本模型、供方报价、模型评测数据。② 不代签：对外出包、合同、付款类动作不提供接口。③ 公共层无运行时：Pages 为静态托管，<code>POST</code> 只能打本地服务。④ 商标：「格物 / GEWU」为项目标识，<code>Lattice</code> 为内部代号，与 Anduril Lattice™ 无关。</p>
+<p class="small">许可：契约文件 MIT；不覆盖未发布的实现、数据与商标。详见 <a href="NOTICE.md">NOTICE</a> 与 <a href="LICENSE">LICENSE</a>。</p>
+</div>
+<p class="small">引用：格物 GEWU · API v1 · 2026-12-09 · https://fnhiq23.github.io/lattice-api/</p>
+</div></body></html>
