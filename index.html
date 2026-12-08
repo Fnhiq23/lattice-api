@@ -106,6 +106,7 @@ print(json.loads(r["result"]["content"][0]["text"])["unit_cny"])          # 1.72
 <tr><td><a href="probe.json">probe.json</a></td><td>静态探针：版本、路由数 9、工具 4、契约 sha256 指纹</td></tr>
 <tr><td><a href="server.json">server.json</a></td><td>MCP 服务器描述（目录收录用：stdio 启动命令 + streamable-http 地址）</td></tr>
 <tr><td><a href="llms.txt">llms.txt</a></td><td>给大模型的纯文本摘要：契约在哪、四个工具、三条边界</td></tr>
+<tr><td><a href="stub/gewu_stub.py">stub/gewu_stub.py</a></td><td>契约演示桩（stdio MCP）：命中样本即回放，命不中回 E_NOT_DEPLOYED，不做计算</td></tr>
 <tr><td><a href="samples.json">samples.json</a></td><td>9 条实测样本（含一条 P_MOQ 拒绝）：自查客户端解析用，不是报价承诺</td></tr>
 <tr><td><a href="sitemap.xml">sitemap.xml</a></td><td>站点地图</td></tr>
 </table>

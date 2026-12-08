@@ -41,7 +41,16 @@
 3. **公共层无运行时**。GitHub Pages 是静态托管；`POST` 只能打本地服务。
 4. **商标**。`格物` / `GEWU` 为项目标识；`Lattice` 仅为内部代号，与 Anduril Lattice™ 无关，不在本仓对外使用。
 
-## 五、3 分钟调通（已实测）
+## 五、10 秒跑通（演示桩，零依赖）
+
+```bash
+printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize"}' \
+  '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' | python3 stub/gewu_stub.py
+```
+
+`stub/gewu_stub.py` 是 **契约演示桩**：命中 `samples.json` 的 9 条输入就回放真实返回，命不中回 `E_NOT_DEPLOYED`，不做真实计算。它存在的唯一目的，是让任何人 10 秒内验证自己的客户端解析对不对。
+
+## 六、3 分钟调通（已实测）
 
 ```bash
 PORT=8787 python3 -m api.service     # 只绑 127.0.0.1
@@ -72,15 +81,15 @@ r = rpc("tools/call", {"name":"quote","arguments":{"process":"laser","qty":10,"w
 
 四种失败：`422 E_BAD_ARGS`（少字段）、`400 E_JSON`（body 非法/漏 content-type）、`200 + data.ok=false + P_UNKNOWN`（工艺名错，业务层拒绝）、`200 + -32602`（MCP 工具名错）。
 
-## 六、机器可读入口
+## 七、机器可读入口
 
 `probe.json`（静态探针：9 路由 / 4 工具 / 契约 sha256）、`server.json`（MCP 服务器描述，stdio + streamable-http）、`llms.txt`（给模型的纯文本摘要）、`samples.json`（9 条实测样本，含一条 `P_MOQ` 拒绝）、`sitemap.xml`、`robots.txt`。
 
-## 七、许可
+## 八、许可
 
 契约文件（`*.json`、本 README、`index.html`）按 MIT 授权，便于任何人实现兼容客户端。**该许可不覆盖任何未在此仓发布的实现、数据与文档**，也不授予商标使用权。详见 `NOTICE.md`。
 
-## 八、引用
+## 九、引用
 
 ```
 格物 GEWU · API v1 · 2026-12-09 · https://fnhiq23.github.io/lattice-api/
