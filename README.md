@@ -41,11 +41,42 @@
 3. **公共层无运行时**。GitHub Pages 是静态托管；`POST` 只能打本地服务。
 4. **商标**。`格物` / `GEWU` 为项目标识；`Lattice` 仅为内部代号，与 Anduril Lattice™ 无关，不在本仓对外使用。
 
-## 五、许可
+## 五、3 分钟调通（已实测）
+
+```bash
+PORT=8787 python3 -m api.service     # 只绑 127.0.0.1
+curl -s http://127.0.0.1:8787/health # {"ok": true, "version": "1.0.0", "routes": 9}
+
+curl -s -X POST http://127.0.0.1:8787/v1/quote \
+  -H 'content-type: application/json' \
+  -d '{"process":"laser","qty":10,"w":120,"h":80,"t":2,"holes":6,"hole_d":5,
+       "bends":2,"volume_mm3":19200,"mass_kg":0.15,"material_cny_kg":6.5}'
+# → unit_cny 1.72 / batch_cny 22.53 / setup_cny 4.0 / lead_days 3
+```
+
+`quote` 的 11 个必填字段：`process qty w h t holes hole_d bends volume_mm3 mass_kg material_cny_kg`。
+
+MCP 一侧（标准库即可）：
+
+```python
+import json, urllib.request
+def rpc(method, params=None, _id=1):
+    body = json.dumps({"jsonrpc":"2.0","id":_id,"method":method,"params":params or {}}).encode()
+    req = urllib.request.Request("http://127.0.0.1:8787/v1/mcp", data=body,
+                                 headers={"content-type":"application/json"})
+    return json.load(urllib.request.urlopen(req, timeout=10))
+rpc("initialize"); rpc("tools/list", _id=2)
+r = rpc("tools/call", {"name":"quote","arguments":{"process":"laser","qty":10,"w":120,"h":80,"t":2,
+     "holes":6,"hole_d":5,"bends":2,"volume_mm3":19200,"mass_kg":0.15,"material_cny_kg":6.5}}, _id=3)
+```
+
+四种失败：`422 E_BAD_ARGS`（少字段）、`400 E_JSON`（body 非法/漏 content-type）、`200 + data.ok=false + P_UNKNOWN`（工艺名错，业务层拒绝）、`200 + -32602`（MCP 工具名错）。
+
+## 六、许可
 
 契约文件（`*.json`、本 README、`index.html`）按 MIT 授权，便于任何人实现兼容客户端。**该许可不覆盖任何未在此仓发布的实现、数据与文档**，也不授予商标使用权。详见 `NOTICE.md`。
 
-## 六、引用
+## 七、引用
 
 ```
 格物 GEWU · API v1 · 2026-12-09 · https://fnhiq23.github.io/lattice-api/

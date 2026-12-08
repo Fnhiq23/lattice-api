@@ -50,13 +50,54 @@ a{color:var(--acc);text-decoration:none}
 <pre>{"ok":false,"request_id":"…","error":{"code":"E_QUOTE_INPUT","message":"…"}}</pre>
 <p class="small">400 参数 · 404 未知路径 · 405 方法不允许 · 413 体过大 · 422 语义不合法 · 500 内部错误。幂等键重复提交返回首次结果。</p>
 
-<h2>四、调用示例（本地服务）</h2>
-<pre>cd gewu
-PORT=8787 python3 -m api.service
+<h2>四、3 分钟调通（已实测，复制即用）</h2>
+<p class="small">先在本地起服务：<code>PORT=8787 python3 -m api.service</code>。服务只绑 127.0.0.1，公网打不到，这是设计而非缺陷。</p>
+
+<div class="card">
+<p><b>A. 纯 curl，30 秒拿到一次激光切割报价</b></p>
+<pre># 1) 活着吗 → {"ok": true, "version": "1.0.0", "routes": 9}
 curl -s http://127.0.0.1:8787/health
+
+# 2) 报价（11 个字段：process qty w h t holes hole_d bends volume_mm3 mass_kg material_cny_kg）
 curl -s -X POST http://127.0.0.1:8787/v1/quote \
   -H 'content-type: application/json' \
-  -d '{"w":120,"h":80,"t":2,"holes":6,"bends":2,"qty":10}'</pre>
+  -d '{"process":"laser","qty":10,"w":120,"h":80,"t":2,"holes":6,"hole_d":5,
+       "bends":2,"volume_mm3":19200,"mass_kg":0.15,"material_cny_kg":6.5}'
+
+# 3) 真实返回（实测值，可复算）
+# {"ok":true,"request_id":"…","data":{"process":"laser","ok":true,"qty":10,
+#  "unit_cny":1.72,"batch_cny":22.53,"setup_cny":4.0,"tooling_cny":0.0,
+#  "runtime_min":0.165,"lead_days":3,"material_cny":0.97}}</pre>
+</div>
+
+<div class="card">
+<p><b>B. 用 MCP 客户端接一次 tool 调用（Python 标准库，零依赖）</b></p>
+<pre>import json, urllib.request
+
+def rpc(method, params=None, _id=1):
+    body = json.dumps({"jsonrpc":"2.0","id":_id,"method":method,"params":params or {}}).encode()
+    req = urllib.request.Request("http://127.0.0.1:8787/v1/mcp", data=body,
+                                 headers={"content-type":"application/json"})
+    return json.load(urllib.request.urlopen(req, timeout=10))
+
+rpc("initialize")
+print([t["name"] for t in rpc("tools/list", _id=2)["result"]["tools"]])   # quote route solve list_models
+r = rpc("tools/call", {"name":"quote","arguments":{
+        "process":"laser","qty":10,"w":120,"h":80,"t":2,"holes":6,"hole_d":5,
+        "bends":2,"volume_mm3":19200,"mass_kg":0.15,"material_cny_kg":6.5}}, _id=3)
+print(json.loads(r["result"]["content"][0]["text"])["unit_cny"])          # 1.72</pre>
+<p class="small">注意：<code>notifications/initialized</code> 无 id、无返回体，发一次即可，服务端不回包不算失败。</p>
+</div>
+
+<div class="card">
+<p><b>C. 四种失败，对照着改（都是实测）</b></p>
+<ul class="small" style="margin:6px 0 0 18px;padding:0;line-height:1.9">
+<li><code>422</code> + <code>E_BAD_ARGS</code>：少字段。<code>quote() missing 9 required positional arguments: 'w','h','t','holes','hole_d','bends','volume_mm3','mass_kg','material_cny_kg'</code>。</li>
+<li><code>400</code> + <code>E_JSON</code>：body 不是合法 JSON，或漏了 <code>content-type: application/json</code>。</li>
+<li><code>200</code> + <code>data.ok=false</code> + <code>P_UNKNOWN</code>：工艺名写错（只认 <code>laser/bend/weld/cnc3/molding</code>）。这是业务层拒绝，不是 HTTP 错误，别按 4xx 处理。</li>
+<li><code>200</code> + <code>error.code=-32602</code>：MCP 工具名写错（只有 <code>quote/route/solve/list_models</code>）。</li>
+</ul>
+</div>
 
 <h2>五、边界</h2>
 <div class="card">
