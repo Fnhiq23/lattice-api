@@ -1,0 +1,266 @@
+{
+ "note": "实测样本：每条都是本地服务真实返回，未编辑。可用来自查客户端解析，不可当报价承诺。",
+ "generated": "2026-12-09",
+ "contract": "v1",
+ "cases": [
+  {
+   "input": {
+    "process": "laser",
+    "qty": 10,
+    "w": 120,
+    "h": 80,
+    "t": 2,
+    "holes": 6,
+    "hole_d": 5,
+    "bends": 2,
+    "volume_mm3": 19200,
+    "mass_kg": 0.1507,
+    "material_cny_kg": 6.5
+   },
+   "output": {
+    "process": "laser",
+    "ok": true,
+    "qty": 10,
+    "unit_cny": 1.73,
+    "batch_cny": 22.59,
+    "setup_cny": 4.0,
+    "tooling_cny": 0.0,
+    "runtime_min": 0.165,
+    "lead_days": 3,
+    "material_cny": 0.98
+   },
+   "request_id": "0f926dcab443ea44",
+   "http_ok": true
+  },
+  {
+   "input": {
+    "process": "laser",
+    "qty": 100,
+    "w": 300,
+    "h": 200,
+    "t": 3,
+    "holes": 12,
+    "hole_d": 6,
+    "bends": 4,
+    "volume_mm3": 180000,
+    "mass_kg": 1.413,
+    "material_cny_kg": 6.5
+   },
+   "output": {
+    "process": "laser",
+    "ok": true,
+    "qty": 100,
+    "unit_cny": 13.22,
+    "batch_cny": 1327.15,
+    "setup_cny": 4.0,
+    "tooling_cny": 0.0,
+    "runtime_min": 0.409,
+    "lead_days": 3,
+    "material_cny": 9.18
+   },
+   "request_id": "69aeb6cfe8257677",
+   "http_ok": true
+  },
+  {
+   "input": {
+    "process": "laser",
+    "qty": 1000,
+    "w": 500,
+    "h": 300,
+    "t": 2,
+    "holes": 20,
+    "hole_d": 8,
+    "bends": 4,
+    "volume_mm3": 300000,
+    "mass_kg": 2.355,
+    "material_cny_kg": 6.5
+   },
+   "output": {
+    "process": "laser",
+    "ok": true,
+    "qty": 1000,
+    "unit_cny": 22.08,
+    "batch_cny": 22088.26,
+    "setup_cny": 4.0,
+    "tooling_cny": 0.0,
+    "runtime_min": 0.701,
+    "lead_days": 3,
+    "material_cny": 15.31
+   },
+   "request_id": "ff96c718be80d6de",
+   "http_ok": true
+  },
+  {
+   "input": {
+    "process": "cnc3",
+    "qty": 10,
+    "w": 120,
+    "h": 80,
+    "t": 20,
+    "holes": 6,
+    "hole_d": 5,
+    "bends": 0,
+    "volume_mm3": 192000,
+    "mass_kg": 1.5072,
+    "material_cny_kg": 6.5
+   },
+   "output": {
+    "process": "cnc3",
+    "ok": true,
+    "qty": 10,
+    "unit_cny": 150.39,
+    "batch_cny": 1589.84,
+    "setup_cny": 65.0,
+    "tooling_cny": 0.0,
+    "runtime_min": 24.0,
+    "lead_days": 5,
+    "material_cny": 9.8
+   },
+   "request_id": "f2f6faecb73c669d",
+   "http_ok": true
+  },
+  {
+   "input": {
+    "process": "cnc3",
+    "qty": 100,
+    "w": 200,
+    "h": 150,
+    "t": 25,
+    "holes": 10,
+    "hole_d": 6,
+    "bends": 0,
+    "volume_mm3": 750000,
+    "mass_kg": 5.8875,
+    "material_cny_kg": 6.5
+   },
+   "output": {
+    "process": "cnc3",
+    "ok": true,
+    "qty": 100,
+    "unit_cny": 587.48,
+    "batch_cny": 58833.5,
+    "setup_cny": 65.0,
+    "tooling_cny": 0.0,
+    "runtime_min": 93.75,
+    "lead_days": 5,
+    "material_cny": 38.27
+   },
+   "request_id": "7be8a01068144748",
+   "http_ok": true
+  },
+  {
+   "input": {
+    "process": "molding",
+    "qty": 100,
+    "w": 80,
+    "h": 60,
+    "t": 2,
+    "holes": 2,
+    "hole_d": 3,
+    "bends": 0,
+    "volume_mm3": 9600,
+    "mass_kg": 0.0754,
+    "material_cny_kg": 6.5
+   },
+   "output": {
+    "process": "molding",
+    "ok": false,
+    "errors": [
+     {
+      "code": "P_MOQ",
+      "detail": "注塑低于 200 件，模具摊销不划算"
+     }
+    ]
+   },
+   "request_id": "350b552f9b6cdead",
+   "http_ok": true
+  },
+  {
+   "input": {
+    "process": "molding",
+    "qty": 5000,
+    "w": 80,
+    "h": 60,
+    "t": 2,
+    "holes": 2,
+    "hole_d": 3,
+    "bends": 0,
+    "volume_mm3": 9600,
+    "mass_kg": 0.0754,
+    "material_cny_kg": 6.5
+   },
+   "output": {
+    "process": "molding",
+    "ok": true,
+    "qty": 5000,
+    "unit_cny": 3.13,
+    "batch_cny": 27727.7,
+    "setup_cny": 75.0,
+    "tooling_cny": 12000.0,
+    "runtime_min": 0.75,
+    "lead_days": 12,
+    "material_cny": 0.49
+   },
+   "request_id": "056324de8395520e",
+   "http_ok": true
+  },
+  {
+   "input": {
+    "process": "bend",
+    "qty": 50,
+    "w": 400,
+    "h": 300,
+    "t": 2,
+    "holes": 4,
+    "hole_d": 6,
+    "bends": 6,
+    "volume_mm3": 240000,
+    "mass_kg": 1.884,
+    "material_cny_kg": 6.5
+   },
+   "output": {
+    "process": "bend",
+    "ok": true,
+    "qty": 50,
+    "unit_cny": 18.56,
+    "batch_cny": 938.07,
+    "setup_cny": 7.5,
+    "tooling_cny": 0.0,
+    "runtime_min": 1.2,
+    "lead_days": 3,
+    "material_cny": 12.25
+   },
+   "request_id": "702f1faf5e8e5228",
+   "http_ok": true
+  },
+  {
+   "input": {
+    "process": "weld",
+    "qty": 20,
+    "w": 200,
+    "h": 150,
+    "t": 3,
+    "holes": 0,
+    "hole_d": 0,
+    "bends": 0,
+    "volume_mm3": 90000,
+    "mass_kg": 0.7065,
+    "material_cny_kg": 6.5
+   },
+   "output": {
+    "process": "weld",
+    "ok": true,
+    "qty": 20,
+    "unit_cny": 7.89,
+    "batch_cny": 167.42,
+    "setup_cny": 7.33,
+    "tooling_cny": 0.0,
+    "runtime_min": 0.75,
+    "lead_days": 4,
+    "material_cny": 4.59
+   },
+   "request_id": "f8c28f63d4afae0b",
+   "http_ok": true
+  }
+ ]
+}

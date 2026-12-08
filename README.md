@@ -72,11 +72,15 @@ r = rpc("tools/call", {"name":"quote","arguments":{"process":"laser","qty":10,"w
 
 四种失败：`422 E_BAD_ARGS`（少字段）、`400 E_JSON`（body 非法/漏 content-type）、`200 + data.ok=false + P_UNKNOWN`（工艺名错，业务层拒绝）、`200 + -32602`（MCP 工具名错）。
 
-## 六、许可
+## 六、机器可读入口
+
+`probe.json`（静态探针：9 路由 / 4 工具 / 契约 sha256）、`server.json`（MCP 服务器描述，stdio + streamable-http）、`llms.txt`（给模型的纯文本摘要）、`samples.json`（9 条实测样本，含一条 `P_MOQ` 拒绝）、`sitemap.xml`、`robots.txt`。
+
+## 七、许可
 
 契约文件（`*.json`、本 README、`index.html`）按 MIT 授权，便于任何人实现兼容客户端。**该许可不覆盖任何未在此仓发布的实现、数据与文档**，也不授予商标使用权。详见 `NOTICE.md`。
 
-## 七、引用
+## 八、引用
 
 ```
 格物 GEWU · API v1 · 2026-12-09 · https://fnhiq23.github.io/lattice-api/
