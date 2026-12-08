@@ -1,95 +1,15 @@
 {
-  "components": {
-    "schemas": {
-      "Error": {
-        "additionalProperties": true,
-        "properties": {
-          "error": {
-            "properties": {
-              "code": {
-                "type": "string"
-              },
-              "message": {
-                "type": "string"
-              }
-            },
-            "type": "object"
-          },
-          "ok": {
-            "type": "boolean"
-          },
-          "request_id": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "ok",
-          "error"
-        ],
-        "type": "object"
-      },
-      "Health": {
-        "properties": {
-          "ok": {
-            "type": "boolean"
-          },
-          "routes": {
-            "type": "integer"
-          },
-          "version": {
-            "type": "string"
-          }
-        },
-        "type": "object"
-      },
-      "QuoteReq": {
-        "properties": {
-          "process": {
-            "type": "string"
-          },
-          "qty": {
-            "type": "integer"
-          }
-        },
-        "required": [
-          "process",
-          "qty"
-        ],
-        "type": "object"
-      },
-      "RouteReq": {
-        "properties": {
-          "profile": {
-            "type": "object"
-          }
-        },
-        "required": [
-          "profile"
-        ],
-        "type": "object"
-      },
-      "SolveReq": {
-        "properties": {
-          "profile": {
-            "type": "object"
-          },
-          "task": {
-            "type": "object"
-          }
-        },
-        "required": [
-          "task"
-        ],
-        "type": "object"
-      }
-    }
-  },
-  "info": {
-    "description": "公共只读快照 + 本地动态服务。无写接口，无签核接口。",
-    "title": "LATTICE 格物 · 内脑与交付 API",
-    "version": "1.0.0"
-  },
   "openapi": "3.1.0",
+  "info": {
+    "title": "格物 GEWU · 报价运行时",
+    "version": "1.1.0",
+    "description": "五工艺报价与能力边界。只读与计算，不代签、不收款。"
+  },
+  "servers": [
+    {
+      "url": "https://api.gewu-quote.workers.dev"
+    }
+  ],
   "paths": {
     "/health": {
       "get": {
@@ -98,147 +18,173 @@
           "200": {
             "description": "OK"
           }
-        },
-        "summary": "存活与版本"
-      }
-    },
-    "/openapi.json": {
-      "get": {
-        "operationId": "openapi",
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        },
-        "summary": "OpenAPI 3.1 文档"
-      }
-    },
-    "/v1/agent-card": {
-      "get": {
-        "operationId": "agent_card",
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        },
-        "summary": "A2A AgentCard"
-      }
-    },
-    "/v1/manifest": {
-      "get": {
-        "operationId": "manifest",
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        },
-        "summary": "工具清单（MCP 形状）"
-      }
-    },
-    "/v1/mcp": {
-      "post": {
-        "operationId": "mcp",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/JsonRpcReq"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        },
-        "summary": "MCP JSON-RPC 2.0 端点"
+        }
       }
     },
     "/v1/quote": {
       "post": {
         "operationId": "quote",
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/QuoteReq"
+                "type": "object",
+                "required": [
+                  "process",
+                  "qty",
+                  "w",
+                  "h",
+                  "t",
+                  "holes",
+                  "hole_d",
+                  "bends",
+                  "volume_mm3",
+                  "mass_kg",
+                  "material_cny_kg"
+                ],
+                "properties": {
+                  "process": {
+                    "type": "string",
+                    "enum": [
+                      "laser",
+                      "bend",
+                      "weld",
+                      "cnc3",
+                      "molding"
+                    ]
+                  },
+                  "qty": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "w": {
+                    "type": "number"
+                  },
+                  "h": {
+                    "type": "number"
+                  },
+                  "t": {
+                    "type": "number"
+                  },
+                  "holes": {
+                    "type": "integer"
+                  },
+                  "hole_d": {
+                    "type": "number"
+                  },
+                  "bends": {
+                    "type": "integer"
+                  },
+                  "volume_mm3": {
+                    "type": "number"
+                  },
+                  "mass_kg": {
+                    "type": "number"
+                  },
+                  "material_cny_kg": {
+                    "type": "number"
+                  }
+                },
+                "example": {
+                  "process": "laser",
+                  "qty": 10,
+                  "w": 400,
+                  "h": 300,
+                  "t": 1.5,
+                  "holes": 4,
+                  "hole_d": 8,
+                  "bends": 1,
+                  "volume_mm3": 179698.41,
+                  "mass_kg": 1.411,
+                  "material_cny_kg": 11.4
+                }
               }
             }
-          },
-          "required": true
+          }
         },
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "报价"
+          },
+          "422": {
+            "description": "E_BAD_ARGS 缺字段"
+          },
+          "429": {
+            "description": "E_RATE 限流"
           }
-        },
-        "summary": "多工艺即时报价"
+        }
       }
     },
-    "/v1/registry": {
+    "/v1/ask": {
+      "post": {
+        "operationId": "ask",
+        "description": "对话式助手：自然语言进，四出口出（SOLVED 给数 / ASK 只问缺的 / REFUSED 明说边界 / UNVERIFIED 待核）",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "q"
+                ],
+                "properties": {
+                  "q": {
+                    "type": "string",
+                    "maxLength": 500
+                  }
+                }
+              },
+              "example": {
+                "q": "1000 件 400×300 的钣金支架，1.5 厚，4 个 8mm 孔，激光切"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "status: SOLVED | ASK | REFUSED"
+          },
+          "422": {
+            "description": "E_BAD_ARGS"
+          },
+          "429": {
+            "description": "E_RATE"
+          }
+        }
+      }
+    },
+    "/chat": {
       "get": {
-        "operationId": "registry",
+        "operationId": "chat",
+        "description": "浏览器对话页面",
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "text/html"
           }
-        },
-        "summary": "模型矩阵"
+        }
       }
     },
-    "/v1/route": {
+    "/v1/mcp": {
       "post": {
-        "operationId": "route",
+        "operationId": "mcp",
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/RouteReq"
+                "type": "object"
               }
             }
-          },
-          "required": true
+          }
         },
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "JSON-RPC 2.0"
           }
-        },
-        "summary": "按画像择模"
-      }
-    },
-    "/v1/solve": {
-      "post": {
-        "operationId": "solve",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SolveReq"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        },
-        "summary": "四出口求解"
+        }
       }
     }
-  },
-  "servers": [
-    {
-      "url": "http://127.0.0.1:8787"
-    }
-  ],
-  "x-policy": {
-    "auth": "no write endpoints; sign/quote binding stays human",
-    "cors": "GET/POST 允许 *，不带凭证",
-    "idempotency": "POST 支持 Idempotency-Key，重放返回同一响应"
   }
 }

@@ -7,6 +7,9 @@
 >   GET  /health          健康
 >   POST /v1/quote        五工艺报价，11 字段必填
 >   POST /v1/mcp          JSON-RPC 2.0（initialize / tools/list / tools/call: quote）
+>   POST /v1/ask          对话式助手：{"q":"1000 件 400×300 钣金，1.5 厚，4 个 8mm 孔，激光切"}
+>                         回 status = SOLVED（给单价/批价/交期）| ASK（只问缺的参数）| REFUSED（给拒绝理由）
+>   GET  /chat            浏览器对话页面（手机可直接开）
 > 完整九路由（route / solve / list_models / 图纸体检 / 排产 / 签核）在私有网关，
 > 只在本地 127.0.0.1:8787 或授权环境提供。
 

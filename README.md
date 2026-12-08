@@ -18,6 +18,8 @@
 | POST | `/v1/quote` | 五工艺报价 |
 | POST | `/v1/route` | 择模 |
 | POST | `/v1/solve` | 求解 |
+| POST | `/v1/ask` | 自然语言进 → 报价或明确拒绝（四出口） |
+| GET | `/chat` | 浏览器对话页面 |
 | POST | `/v1/mcp` | JSON-RPC 2.0（MCP） |
 
 ## 二、四个 MCP 工具
