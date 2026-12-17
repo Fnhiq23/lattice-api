@@ -64,10 +64,9 @@ curl -s -X POST http://127.0.0.1:8787/v1/quote \
   -d '{"process":"laser","qty":10,"w":120,"h":80,"t":2,"holes":6,"hole_d":5,
        "bends":2,"volume_mm3":19200,"mass_kg":0.15,"material_cny_kg":6.5}'
 
-# 3) 真实返回（实测值，可复算）
+# 3) 返回形状（区间契约）：只有上下界与交期，没有单件拆分
 # {"ok":true,"request_id":"…","data":{"process":"laser","ok":true,"qty":10,
-#  "unit_cny":1.72,"batch_cny":22.53,"setup_cny":4.0,"tooling_cny":0.0,
-#  "runtime_min":0.165,"lead_days":3,"material_cny":0.97}}</pre>
+#  "unit_cny":[1.7,2.9],"lead_days":3,"cell":["cs",2,1,10,6,2]}}</pre>
 </div>
 
 <div class="card">
@@ -85,7 +84,7 @@ print([t["name"] for t in rpc("tools/list", _id=2)["result"]["tools"]])   # quot
 r = rpc("tools/call", {"name":"quote","arguments":{
         "process":"laser","qty":10,"w":120,"h":80,"t":2,"holes":6,"hole_d":5,
         "bends":2,"volume_mm3":19200,"mass_kg":0.15,"material_cny_kg":6.5}}, _id=3)
-print(json.loads(r["result"]["content"][0]["text"])["unit_cny"])          # 1.72</pre>
+print(json.loads(r["result"]["content"][0]["text"])["unit_cny"])          # [1.7, 2.9]</pre>
 <p class="small">注意：<code>notifications/initialized</code> 无 id、无返回体，发一次即可，服务端不回包不算失败。</p>
 </div>
 
